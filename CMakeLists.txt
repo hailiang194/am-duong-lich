@@ -1,8 +1,9 @@
-cmake_minimum_required(VERSION 3.1)
+cmake_minimum_required(VERSION 3.15)
 project(am-duong-lich VERSION 1.0.0)
 
-option(BUILD_EXAMPLES "Build shared libs" ON)
-option(BUILD_SHARED_LIBS "Build example" OFF)
+option(BUILD_EXAMPLES "Build examples" ON)
+option(BUILD_SHARED_LIBS "Build shared library" OFF)
+option(BUILD_PYTHON "Build Python extension" OFF)
 
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/out)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/out)
@@ -32,4 +33,11 @@ target_include_directories(am-duong-lich
 
 if(${BUILD_EXAMPLES} )
     add_subdirectory(examples)
+endif()
+
+if(BUILD_PYTHON)
+    set(PYBIND11_FINDPYTHON NEW)
+    add_subdirectory(vendors/pybind11-3.0.4 EXCLUDE_FROM_ALL)
+    pybind11_add_module(am_duong_lich python/bindings.cpp)
+    target_link_libraries(am_duong_lich PRIVATE am-duong-lich)
 endif()
